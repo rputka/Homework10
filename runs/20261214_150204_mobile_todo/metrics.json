@@ -1,0 +1,196 @@
+{
+  "stations": {
+    "S1-Intake": 63.41,
+    "S2-Scaffold": 12.79,
+    "S3-Context": 8.08,
+    "S4-Plan": 14.67,
+    "S5-Build": 74.53,
+    "S6-Test": 348.37,
+    "S7-Review": 688.38,
+    "S8-Docs": 327.64
+  },
+  "agents": {
+    "Intake": {
+      "calls": 1,
+      "tokens_in": 256,
+      "tokens_out": 303,
+      "seconds": 11.34566593170166
+    },
+    "RepoAnalyst": {
+      "calls": 1,
+      "tokens_in": 861,
+      "tokens_out": 121,
+      "seconds": 7.543955087661743
+    },
+    "Architect": {
+      "calls": 1,
+      "tokens_in": 1014,
+      "tokens_out": 285,
+      "seconds": 14.112772703170776
+    },
+    "Coder": {
+      "calls": 6,
+      "tokens_in": 12038,
+      "tokens_out": 5184,
+      "seconds": 832.7006566524506
+    },
+    "TestWriter": {
+      "calls": 1,
+      "tokens_in": 1174,
+      "tokens_out": 488,
+      "seconds": 21.945255756378174
+    },
+    "Reviewer": {
+      "calls": 1,
+      "tokens_in": 2263,
+      "tokens_out": 345,
+      "seconds": 152.8614420890808
+    },
+    "DocsWriter": {
+      "calls": 3,
+      "tokens_in": 3922,
+      "tokens_out": 2165,
+      "seconds": 327.6281328201294
+    }
+  },
+  "gates": [
+    {
+      "gate": "Intake.schema",
+      "pass": true
+    },
+    {
+      "gate": "scaffold_ok",
+      "pass": true
+    },
+    {
+      "gate": "RepoAnalyst.schema",
+      "pass": true
+    },
+    {
+      "gate": "relevant_files_exist",
+      "pass": false
+    },
+    {
+      "gate": "Architect.schema",
+      "pass": true
+    },
+    {
+      "gate": "plan_valid",
+      "pass": true
+    },
+    {
+      "gate": "Coder.schema",
+      "pass": true
+    },
+    {
+      "gate": "scope",
+      "pass": false
+    },
+    {
+      "gate": "syntax[T1]",
+      "pass": false
+    },
+    {
+      "gate": "Coder.schema",
+      "pass": true
+    },
+    {
+      "gate": "syntax[T1]",
+      "pass": true
+    },
+    {
+      "gate": "Coder.schema",
+      "pass": true
+    },
+    {
+      "gate": "syntax[T2]",
+      "pass": true
+    },
+    {
+      "gate": "TestWriter.schema",
+      "pass": true
+    },
+    {
+      "gate": "tests_pass",
+      "pass": false
+    },
+    {
+      "gate": "Coder.schema",
+      "pass": true
+    },
+    {
+      "gate": "fix_progress",
+      "pass": true
+    },
+    {
+      "gate": "tests_pass",
+      "pass": false
+    },
+    {
+      "gate": "Coder.schema",
+      "pass": true
+    },
+    {
+      "gate": "fix_progress",
+      "pass": false
+    },
+    {
+      "gate": "Reviewer.schema",
+      "pass": true
+    },
+    {
+      "gate": "review",
+      "pass": false
+    },
+    {
+      "gate": "Coder.schema",
+      "pass": true
+    },
+    {
+      "gate": "fix_progress",
+      "pass": false
+    },
+    {
+      "gate": "DocsWriter.schema",
+      "pass": false
+    },
+    {
+      "gate": "DocsWriter.schema",
+      "pass": false
+    },
+    {
+      "gate": "DocsWriter.schema",
+      "pass": false
+    }
+  ],
+  "retries": 4,
+  "human": [
+    {
+      "gate": "spec_approval",
+      "approved": true,
+      "comment": ""
+    },
+    {
+      "gate": "tests_escalation",
+      "approved": true,
+      "comment": ""
+    },
+    {
+      "gate": "review_escalation",
+      "approved": true,
+      "comment": ""
+    }
+  ],
+  "tools": 65,
+  "total_seconds": 1538.0,
+  "status": "halted: DocsWriter failed to produce valid JSON",
+  "changed_files": [
+    "App.js",
+    "logic.js"
+  ],
+  "test_files": [
+    "tests/add_todo.test.mjs",
+    "tests/toggle_todo.test.mjs",
+    "tests/delete_todo.test.mjs"
+  ]
+}
