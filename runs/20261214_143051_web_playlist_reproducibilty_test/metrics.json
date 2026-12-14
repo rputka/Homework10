@@ -1,0 +1,124 @@
+{
+  "stations": {
+    "S1-Intake": 28.57,
+    "S3-Context": 0.0,
+    "S4-Plan": 16.11,
+    "S5-Build": 122.6,
+    "S6-Test": 59.69,
+    "S7-Review": 21.93,
+    "S8-Docs": 41.39,
+    "S9-Release": 31.97
+  },
+  "agents": {
+    "Intake": {
+      "calls": 1,
+      "tokens_in": 372,
+      "tokens_out": 414,
+      "seconds": 22.51532793045044
+    },
+    "Architect": {
+      "calls": 1,
+      "tokens_in": 937,
+      "tokens_out": 305,
+      "seconds": 16.09787607192993
+    },
+    "Coder": {
+      "calls": 2,
+      "tokens_in": 3535,
+      "tokens_out": 2750,
+      "seconds": 122.33130288124084
+    },
+    "TestWriter": {
+      "calls": 1,
+      "tokens_in": 2961,
+      "tokens_out": 1185,
+      "seconds": 59.22304892539978
+    },
+    "Reviewer": {
+      "calls": 1,
+      "tokens_in": 3818,
+      "tokens_out": 120,
+      "seconds": 21.89958667755127
+    },
+    "DocsWriter": {
+      "calls": 1,
+      "tokens_in": 3159,
+      "tokens_out": 646,
+      "seconds": 41.37512707710266
+    }
+  },
+  "gates": [
+    {
+      "gate": "Intake.schema",
+      "pass": true
+    },
+    {
+      "gate": "Architect.schema",
+      "pass": true
+    },
+    {
+      "gate": "plan_valid",
+      "pass": true
+    },
+    {
+      "gate": "Coder.schema",
+      "pass": true
+    },
+    {
+      "gate": "syntax[T1]",
+      "pass": true
+    },
+    {
+      "gate": "Coder.schema",
+      "pass": true
+    },
+    {
+      "gate": "syntax[T2]",
+      "pass": true
+    },
+    {
+      "gate": "TestWriter.schema",
+      "pass": true
+    },
+    {
+      "gate": "tests_pass",
+      "pass": true
+    },
+    {
+      "gate": "Reviewer.schema",
+      "pass": true
+    },
+    {
+      "gate": "review",
+      "pass": true
+    },
+    {
+      "gate": "DocsWriter.schema",
+      "pass": true
+    }
+  ],
+  "retries": 0,
+  "human": [
+    {
+      "gate": "spec_approval",
+      "approved": true,
+      "comment": ""
+    },
+    {
+      "gate": "release_approval",
+      "approved": true,
+      "comment": ""
+    }
+  ],
+  "tools": 37,
+  "total_seconds": 322.3,
+  "status": "approved",
+  "changed_files": [
+    "app.py",
+    "templates/index.html",
+    "utils/generate_playlist.py"
+  ],
+  "test_files": [
+    "tests/test_generate_playlist.py"
+  ]
+}
